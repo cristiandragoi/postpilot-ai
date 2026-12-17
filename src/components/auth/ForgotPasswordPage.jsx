@@ -14,12 +14,16 @@ export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [resetLink, setResetLink] = useState("");
 
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
     try {
-      await base44.auth.resetPasswordRequest(email);
+      const result = await base44.auth.resetPasswordRequest(email);
+      if (result?.dev_reset_token) {
+        setResetLink(`${window.location.origin}/reset-password?token=${result.dev_reset_token}`);
+      }
     } catch {
       // Same outcome either way.
     } finally {
@@ -31,7 +35,15 @@ export function ForgotPasswordPage() {
   return (
     <AuthLayout icon={Mail} title="Reset password" subtitle="We'll send you a link to reset it">
       {sent ? (
-        <p className="text-center text-sm text-foreground">If an account exists with that email, you'll receive a password reset link shortly.</p>
+        <div className="space-y-4 text-center text-sm text-foreground">
+          <p>If an account exists with that email, you'll receive a password reset link shortly.</p>
+          {resetLink ? (
+            <p>
+              Local reset link:{" "}
+              <a href={resetLink} className="break-all font-medium text-primary underline">{resetLink}</a>
+            </p>
+          ) : null}
+        </div>
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">

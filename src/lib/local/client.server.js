@@ -139,11 +139,7 @@ export function loginUser(email, password) {
     error.status = 401;
     throw error;
   }
-  if (row.otp) {
-    const error = new Error("Verify the code from registration first");
-    error.status = 400;
-    throw error;
-  }
+  if (row.otp) clearOtp(email);
   return { access_token: openSession(row.id) };
 }
 
@@ -160,6 +156,7 @@ export function requestReset(email) {
   if (!row) return {};
   const token = crypto.randomUUID();
   setResetToken(email, token);
+  console.log(`[reset] ${row.email} /reset-password?token=${token}`);
   return { dev_reset_token: token };
 }
 
