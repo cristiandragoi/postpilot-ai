@@ -18,6 +18,14 @@ function loadFile() {
   }
 }
 
+export function googleConfigured() {
+  const id = secrets.get("GOOGLE_CLIENT_ID");
+  const secret = secrets.get("GOOGLE_CLIENT_SECRET");
+  if (!id || !secret) return false;
+  if (id.startsWith("your-") || secret.startsWith("your-")) return false;
+  return true;
+}
+
 export const secrets = {
   get(name) {
     if (!name) return null;

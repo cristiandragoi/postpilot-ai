@@ -45,9 +45,18 @@ export async function continueMfa(result, returnTo) {
 
 // provider: "google" | "microsoft" | "facebook" | "apple"
 export async function loginWithSocial(provider, returnTo) {
-  const response = await fetch(`/api/apps/public/login-info/by-id/${appId()}`);
+  const response = await fetch("/api/public-routes/login-info");
   if (!response.ok) throw new Error("Unable to load sign-in options");
   const info = await response.json();
+  if (provider === "google" && info.auth_config?.mfa_policy !== "required") {
+    if (!info.google_ready) {
+      throw new Error("Google sign-in needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.");
+    }
+    const url = new URL("/api/public-routes/google", window.location.origin);
+    url.searchParams.set("from_url", returnTo || "/");
+    window.location.assign(url.href);
+    return;
+  }
   if (info.auth_config?.mfa_policy !== "required") return base44.auth.loginWithProvider(provider, returnTo);
   const url = new URL("/auth/mfa", window.location.origin);
   url.search = new URLSearchParams({ app_id: appId(), oauth_start: provider, from_url: returnTo });

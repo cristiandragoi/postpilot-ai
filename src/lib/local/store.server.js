@@ -171,6 +171,26 @@ export function createAccount(email, password, profile) {
   return { id, otp };
 }
 
+export function ensureGoogleAccount(email, fullName) {
+  const existing = findAccount(email);
+  if (existing) {
+    clearOtp(email);
+    return existing.id;
+  }
+  const id = randomUUID();
+  db()
+    .prepare("INSERT INTO accounts (id, email, password_hash, otp, reset_token, profile) VALUES (?, ?, ?, ?, ?, ?)")
+    .run(
+      id,
+      email.toLowerCase(),
+      hashPassword(randomBytes(24).toString("hex")),
+      null,
+      null,
+      JSON.stringify({ id, email, role: "user", full_name: fullName || "" }),
+    );
+  return id;
+}
+
 export function findAccount(email) {
   return db().prepare("SELECT * FROM accounts WHERE email = ?").get(email.toLowerCase()) ?? null;
 }

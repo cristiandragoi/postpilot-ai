@@ -99,7 +99,7 @@ const isInAppBrowser = () => /LinkedIn|Twitter/i.test(navigator.userAgent);
 
 // The app's sign-in settings: auth_config holds mfa_policy and the enabled sign-in methods.
 export async function loadSignInOptions() {
-  const response = await fetch(`/api/apps/public/login-info/by-id/${appId()}`);
+  const response = await fetch("/api/public-routes/login-info");
   if (!response.ok) throw new Error('Unable to load sign-in options');
   return response.json();
 }
@@ -108,6 +108,15 @@ export async function loadSignInOptions() {
 // factor management. Returns to this app's /mfa page when MFA is needed.
 export async function signInWithProvider(provider, returnTo, { manage = false } = {}) {
   const info = await loadSignInOptions();
+  if (provider === "google" && !manage) {
+    if (!info.google_ready) {
+      throw new Error("Google sign-in needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.");
+    }
+    const url = new URL("/api/public-routes/google", window.location.origin);
+    url.searchParams.set("from_url", returnTo || "/");
+    window.location.assign(url.href);
+    return;
+  }
   // Enterprise SSO sign-in is exempt from Base44 MFA; only managing factors asks for it.
   if (!manage && (info.auth_config?.mfa_policy !== 'required' || provider === 'sso')) {
     return base44.auth.loginWithProvider(provider, returnTo);
