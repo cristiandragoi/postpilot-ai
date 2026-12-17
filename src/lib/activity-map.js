@@ -15,6 +15,8 @@ const MAP = {
   "campaign.created": { type: "campaign", description: "Campaign created" },
   "campaign.updated": { type: "campaign", description: "Campaign updated" },
   "content.generated": { type: "ai", description: "AI content generated" },
+  "template.saved": { type: "content", description: "Template saved" },
+  "template.deleted": { type: "content", description: "Template deleted" },
   "content.updated": { type: "content", description: "Content edited" },
   "content.regenerated": { type: "ai", description: "A content section was regenerated" },
   "content.deleted": { type: "content", description: "Content deleted" },

@@ -28,6 +28,7 @@ const ENTITIES = [
   "ContentCategory",
   "ContentIdea",
   "ContentItem",
+  "ContentTemplate",
   "CredentialSecret",
   "DeletionRequest",
   "MediaAsset",
