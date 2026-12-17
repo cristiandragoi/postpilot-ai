@@ -47,6 +47,7 @@ export function RegisterPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [mfaChallenge, setMfaChallenge] = useState(null);
+  const [devCode, setDevCode] = useState("");
   // Kept once the code is spent, so a failed submit retries only the submit.
   const [confirmationToken, setConfirmationToken] = useState(null);
   const [breached, setBreached] = useState(false);
@@ -67,6 +68,7 @@ export function RegisterPage() {
     try {
       const result = await base44.auth.register({ email, password });
       setBreached(Boolean(result?.password_breached));
+      if (result?.dev_code) setDevCode(result.dev_code);
       setStep("otp");
     } catch (err) {
       setError(passwordErrorMessage(err, rules, "Registration failed"));
@@ -171,6 +173,7 @@ export function RegisterPage() {
           <p className="mb-4 text-sm text-muted-foreground">
             We sent a 6-digit code to <span className="font-medium text-foreground">{email}</span>.
           </p>
+          {devCode ? <p className="mb-4 text-sm text-foreground">Local code: {devCode}</p> : null}
           <AuthError>{error}</AuthError>
           {breached && <BreachedPasswordNote />}
           <div className="mb-6 flex justify-center">

@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# local database and uploads
+data/
+
 # logs
 *.log
 npm-debug.log*

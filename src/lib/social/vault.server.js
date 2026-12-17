@@ -1,4 +1,4 @@
-import { secrets } from "base44:runtime";
+import { secrets } from "@/lib/local/secrets.server";
 import { all, clip, newRef } from "@/lib/workspace.server";
 
 /**

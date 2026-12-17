@@ -1,4 +1,4 @@
-import { secrets } from "base44:runtime";
+import { secrets } from "@/lib/local/secrets.server";
 import { all, audit, clip, membershipFor, newRef } from "@/lib/workspace.server";
 import { PROVIDER_STATES, REAL_PROVIDERS, providerById } from "@/lib/social/providers";
 import {

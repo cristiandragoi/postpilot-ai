@@ -1,12 +1,10 @@
-import { createClientFromRequest, getAccessToken } from "@base44/sdk";
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
+import { getAccessToken } from "@/lib/local/browser-client";
+import { createClientFromRequest } from "@/lib/local/client.server";
 
-// Both middlewares hand handlers the same lazy `context.getBase44()`: a
-// function, not the client, because the client needs the platform headers and
-// a handler that never touches Base44 must still answer without them. The
-// platform sets those headers on every request that reaches the server; a
-// visitor's Authorization header makes the client act as that visitor.
+// Handlers still call context.getBase44(). The name stays so the existing
+// server functions do not change. The client is the local SQLite app.
 const withGetBase44 = (next, request = getRequest()) => {
   let client;
   return next({ context: { getBase44: () => (client ??= createClientFromRequest(request)) } });

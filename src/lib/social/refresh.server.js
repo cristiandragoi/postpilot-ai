@@ -1,4 +1,4 @@
-import { secrets } from "base44:runtime";
+import { secrets } from "@/lib/local/secrets.server";
 import { audit, clip } from "@/lib/workspace.server";
 import { safeNotify } from "@/lib/notifications.server";
 import { META_GRAPH_URL, providerById } from "./providers";

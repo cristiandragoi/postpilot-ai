@@ -21,7 +21,13 @@ async function post(suffix, body, token) {
 }
 
 export async function loginWithMfa(email, password) {
-  const result = await post("login", { email, password });
+  const response = await fetch("/api/public-routes/session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "login", email, password }),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Invalid email or password");
   if (result.access_token) base44.auth.setToken(result.access_token);
   return result;
 }

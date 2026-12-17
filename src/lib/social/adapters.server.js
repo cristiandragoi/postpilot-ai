@@ -1,4 +1,4 @@
-import { secrets } from "base44:runtime";
+import { secrets } from "@/lib/local/secrets.server";
 import { simulatePublish } from "./simulation.server";
 import { publishToFacebook } from "./providers/facebook.server";
 import { publishToInstagram } from "./providers/instagram.server";

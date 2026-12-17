@@ -1,4 +1,4 @@
-import { secrets } from "base44:runtime";
+import { secrets } from "@/lib/local/secrets.server";
 import { clip } from "@/lib/workspace.server";
 import { providerById } from "./providers";
 import { inspectToken } from "./providers/oauth.server";
