@@ -56,8 +56,8 @@ export const NAV_GROUPS = [
     items: [
       { labelKey: "nav.studio", to: "/studio", icon: PenTool },
       { labelKey: "nav.research", to: "/research", icon: TrendingUp },
-      { labelKey: "nav.videoStudio", icon: Clapperboard, soon: true },
-      { labelKey: "nav.imageStudio", icon: ImageIcon, soon: true },
+      { labelKey: "nav.videoStudio", to: "/studio", icon: Clapperboard },
+      { labelKey: "nav.imageStudio", to: "/media", icon: ImageIcon },
       { labelKey: "nav.media", to: "/media", icon: FolderOpen },
       { labelKey: "nav.templates", icon: LayoutTemplate, soon: true },
       { labelKey: "nav.ideas", to: "/ideas", icon: Lightbulb },
