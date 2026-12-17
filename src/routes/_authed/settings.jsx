@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Check, Download, Globe, Languages, Loader2, Sparkles, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ActivityPanel, AddAppsPanel, ApiKeysPanel, GoogleAuthPanel } from "@/components/settings/SettingsExtras";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
@@ -154,7 +156,19 @@ function SettingsPage() {
         </p>
       )}
 
-      <div className="space-y-4">
+      <Tabs defaultValue="workspace" className="space-y-4">
+      <TabsList className="flex h-auto flex-wrap justify-start">
+        <TabsTrigger value="workspace">Workspace</TabsTrigger>
+        <TabsTrigger value="keys">API Keys</TabsTrigger>
+        <TabsTrigger value="google">Google Auth</TabsTrigger>
+        <TabsTrigger value="activity">Activity Feed</TabsTrigger>
+        <TabsTrigger value="apps">Add Apps</TabsTrigger>
+      </TabsList>
+      <TabsContent value="keys"><ApiKeysPanel workspaceId={workspace.id} /></TabsContent>
+      <TabsContent value="google"><GoogleAuthPanel workspaceId={workspace.id} /></TabsContent>
+      <TabsContent value="activity"><ActivityPanel workspaceId={workspace.id} timezone={workspace.timezone} /></TabsContent>
+      <TabsContent value="apps"><AddAppsPanel workspaceId={workspace.id} /></TabsContent>
+      <TabsContent value="workspace" className="space-y-4">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm">
@@ -320,7 +334,8 @@ function SettingsPage() {
         </Card>
 
         <AccountDeletionCard workspaceId={workspace.id} />
-      </div>
+      </TabsContent>
+      </Tabs>
     </div>
   );
 }

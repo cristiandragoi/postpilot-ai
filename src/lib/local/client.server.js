@@ -1,3 +1,4 @@
+import { completeChat, recordLogin } from "@/lib/local/ai-settings.server";
 import { secrets } from "@/lib/local/secrets.server";
 import {
   accountByReset,
@@ -52,29 +53,8 @@ function entities() {
   return Object.fromEntries(ENTITIES.map((name) => [name, entity(name)]));
 }
 
-async function invokeLLM({ prompt, response_json_schema }) {
-  const key = secrets.get("OPENAI_API_KEY");
-  if (!key) {
-    return response_json_schema ? {} : "Set OPENAI_API_KEY in .env to enable AI.";
-  }
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: secrets.get("OPENAI_MODEL") || "gpt-4o-mini",
-      messages: [{ role: "user", content: prompt }],
-      response_format: response_json_schema ? { type: "json_object" } : undefined,
-    }),
-  });
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error?.message || "AI request failed");
-  const text = body.choices?.[0]?.message?.content ?? "";
-  if (!response_json_schema) return text;
-  try {
-    return JSON.parse(text);
-  } catch {
-    return {};
-  }
+async function invokeLLM({ prompt, response_json_schema }, user) {
+  return completeChat(user?.id, { prompt, json: Boolean(response_json_schema) });
 }
 
 function buildClient(user) {
@@ -90,7 +70,7 @@ function buildClient(user) {
         return user;
       },
     },
-    integrations: { Core: { InvokeLLM: invokeLLM } },
+    integrations: { Core: { InvokeLLM: (input) => invokeLLM(input, user) } },
     aiGateway: {
       connection() {
         return {
@@ -140,7 +120,9 @@ export function loginUser(email, password) {
     throw error;
   }
   if (row.otp) clearOtp(email);
-  return { access_token: openSession(row.id) };
+  const token = openSession(row.id);
+  void recordLogin({ id: row.id, email: row.email }).catch(() => {});
+  return { access_token: token };
 }
 
 export function resendCode(email) {

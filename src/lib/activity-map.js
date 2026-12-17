@@ -3,6 +3,10 @@
  * Kept client-safe: no secrets, no prompt text, no internal ids.
  */
 const MAP = {
+  "account.login": { type: "account", description: "Signed in" },
+  "ai.key_saved": { type: "ai", description: "API key saved" },
+  "ai.provider_added": { type: "ai", description: "Custom AI provider added" },
+  "google.auth_saved": { type: "workspace", description: "Google sign-in details saved" },
   "workspace.created": { type: "workspace", description: "Workspace created" },
   "workspace.updated": { type: "workspace", description: "Workspace settings updated" },
   "brand.created": { type: "brand", description: "Brand profile created" },
@@ -61,6 +65,7 @@ export const ACTIVITY_TYPES = [
   { id: "status", label: "Status change" },
   { id: "usage", label: "Usage warning" },
   { id: "workspace", label: "Workspace" },
+  { id: "account", label: "Sign-in" },
 ];
 
 export const ACTIVITY_TONE = {

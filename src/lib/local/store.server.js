@@ -29,8 +29,24 @@ function db() {
       user_id TEXT NOT NULL,
       created_date TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS user_integrations (
+      user_id TEXT NOT NULL,
+      scope TEXT NOT NULL,
+      provider_id TEXT NOT NULL,
+      secret TEXT,
+      fields TEXT NOT NULL,
+      PRIMARY KEY (user_id, scope, provider_id)
+    );
+    CREATE TABLE IF NOT EXISTS user_ai_choice (
+      user_id TEXT PRIMARY KEY,
+      provider_id TEXT NOT NULL
+    );
   `);
   return database;
+}
+
+export function localDb() {
+  return db();
 }
 
 function hashPassword(password, salt = randomBytes(16).toString("hex")) {
