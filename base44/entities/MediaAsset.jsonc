@@ -1,0 +1,167 @@
+{
+  "name": "MediaAsset",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "original_filename": {
+      "type": "string"
+    },
+    "file_type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "default": "image"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "size_bytes": {
+      "type": "number",
+      "default": 0
+    },
+    "storage_uri": {
+      "type": "string"
+    },
+    "thumbnail_uri": {
+      "type": "string"
+    },
+    "width": {
+      "type": "number",
+      "default": 0
+    },
+    "height": {
+      "type": "number",
+      "default": 0
+    },
+    "aspect_ratio": {
+      "type": "number",
+      "default": 0
+    },
+    "duration_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "description": {
+      "type": "string"
+    },
+    "alt_text": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "folder_id": {
+      "type": "string"
+    },
+    "processing_status": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "processing",
+        "unsupported"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "ready"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "unverified",
+        "rejected"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "verified"
+    },
+    "checksum": {
+      "type": "string"
+    },
+    "checksum_kind": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial"
+      ],
+      "enumColors": [
+        "green",
+        "yellow"
+      ],
+      "default": "partial",
+      "description": "Whether the checksum covers every byte of the stored object (complete) or only a prefix (partial). Only two complete digests that match identify the same file."
+    },
+    "favorite": {
+      "type": "boolean",
+      "default": false
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_used_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "usage_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "workspace_id",
+    "display_name",
+    "storage_uri",
+    "file_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

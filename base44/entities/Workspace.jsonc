@@ -1,0 +1,85 @@
+{
+  "name": "Workspace",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "creator",
+        "professional",
+        "agency"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "free"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Europe/Berlin"
+    },
+    "default_language": {
+      "type": "string",
+      "default": "en"
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false
+    },
+    "storage_bytes": {
+      "type": "number",
+      "default": 0,
+      "description": "Persisted consumption: the sum of every stored asset plus bytes whose object could not be confirmed deleted. Reconciled from the assets themselves; never holds reservations."
+    },
+    "storage_reserved_bytes": {
+      "type": "number",
+      "default": 0,
+      "description": "Bytes held by uploads that are in flight. Only the reservation lifecycle changes this; reconciliation never touches it."
+    },
+    "storage_committed_bytes": {
+      "type": "number",
+      "default": 0,
+      "description": "The number the workspace limit is enforced against: persisted bytes plus active reservations. Incremented atomically so two racing uploads cannot both take the last free space."
+    },
+    "storage_orphan_bytes": {
+      "type": "number",
+      "default": 0,
+      "description": "Bytes of objects whose asset record was removed but whose stored object could not be confirmed deleted. They keep counting, because the object still exists."
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

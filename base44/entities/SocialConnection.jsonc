@@ -1,0 +1,166 @@
+{
+  "name": "SocialConnection",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "simulation",
+        "facebook",
+        "instagram",
+        "linkedin",
+        "tiktok",
+        "youtube",
+        "pinterest",
+        "threads",
+        "x"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "pink",
+        "blue",
+        "gray",
+        "red",
+        "red",
+        "gray",
+        "gray"
+      ]
+    },
+    "simulated_platform": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "simulation",
+        "live"
+      ],
+      "enumColors": [
+        "gray",
+        "blue"
+      ],
+      "default": "simulation"
+    },
+    "external_account_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "account_type": {
+      "type": "string"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "connected",
+        "expired",
+        "needs_attention",
+        "error",
+        "disconnected"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "red",
+        "gray"
+      ],
+      "default": "connected"
+    },
+    "granted_scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "credential_ref": {
+      "type": "string"
+    },
+    "token_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_validated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_synced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_error": {
+      "type": "string"
+    },
+    "connected_by_id": {
+      "type": "string"
+    },
+    "simulation_scenario": {
+      "type": "string"
+    },
+    "refresh_claim_token": {
+      "type": "string"
+    },
+    "refresh_claim_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_refresh_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "refresh_failure_count": {
+      "type": "number",
+      "default": 0
+    },
+    "reauth_required_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "provider"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "name": "AiRun",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "conversation_id": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "plan_title": {
+      "type": "string"
+    },
+    "plan_summary": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "string"
+    },
+    "results": {
+      "type": "string"
+    },
+    "step_states": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "running",
+        "completed",
+        "partially_completed",
+        "recovery_required",
+        "failed",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "yellow",
+        "red",
+        "red",
+        "gray"
+      ],
+      "default": "proposed"
+    },
+    "error": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "correlation_id": {
+      "type": "string"
+    },
+    "claim_token": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "heartbeat_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lease_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attempt_count": {
+      "type": "number",
+      "default": 0
+    },
+    "executed_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

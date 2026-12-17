@@ -1,0 +1,111 @@
+{
+  "name": "PublishingAttempt",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "attempt_number": {
+      "type": "number",
+      "default": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "uncertain"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "default": "running"
+    },
+    "error_class": {
+      "type": "string",
+      "enum": [
+        "none",
+        "auth",
+        "rate_limit",
+        "validation",
+        "network",
+        "provider_permanent",
+        "uncertain",
+        "unknown"
+      ],
+      "enumColors": [
+        "gray",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "gray"
+      ],
+      "default": "none"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "external_post_id": {
+      "type": "string"
+    },
+    "provider_response": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_ms": {
+      "type": "number",
+      "default": 0
+    },
+    "execution_owner": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "job_id",
+    "attempt_number",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

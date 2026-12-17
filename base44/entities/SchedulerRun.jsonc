@@ -1,0 +1,108 @@
+{
+  "name": "SchedulerRun",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "budget_exhausted"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "default": "running"
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "manual"
+      ],
+      "enumColors": [
+        "blue",
+        "gray"
+      ],
+      "default": "scheduled"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "elapsed_ms": {
+      "type": "number",
+      "default": 0
+    },
+    "budget_ms": {
+      "type": "number",
+      "default": 0
+    },
+    "workspaces_scanned": {
+      "type": "number",
+      "default": 0
+    },
+    "jobs_due": {
+      "type": "number",
+      "default": 0
+    },
+    "jobs_attempted": {
+      "type": "number",
+      "default": 0
+    },
+    "delivered": {
+      "type": "number",
+      "default": 0
+    },
+    "skipped": {
+      "type": "number",
+      "default": 0
+    },
+    "remaining": {
+      "type": "number",
+      "default": 0
+    },
+    "error": {
+      "type": "string"
+    },
+    "correlation_id": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

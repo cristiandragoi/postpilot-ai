@@ -1,0 +1,96 @@
+{
+  "name": "DeletionRequest",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "account",
+        "workspace"
+      ],
+      "enumColors": [
+        "purple",
+        "blue"
+      ],
+      "default": "account"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "blocked",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "pending"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "ownership_action": {
+      "type": "string"
+    },
+    "connections_revoked": {
+      "type": "number",
+      "default": 0
+    },
+    "jobs_cancelled": {
+      "type": "number",
+      "default": 0
+    },
+    "assets_removed": {
+      "type": "number",
+      "default": 0
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "user_id",
+    "scope",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

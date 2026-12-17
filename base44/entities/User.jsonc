@@ -1,0 +1,29 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "ui_language": {
+      "type": "string",
+      "description": "Personal interface language. Presentation only: never read for authorisation or data decisions."
+    },
+    "ai_language": {
+      "type": "string",
+      "description": "Language the AI assistant answers in. Independent of the interface language."
+    },
+    "content_language": {
+      "type": "string",
+      "description": "Default language for generated marketing content. Brand and campaign settings may override it per generation."
+    }
+  },
+  "required": [
+    "role"
+  ]
+}

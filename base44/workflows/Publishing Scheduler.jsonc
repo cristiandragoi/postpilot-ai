@@ -1,0 +1,46 @@
+{
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "*/5 * * * *",
+      "one_time_date": null,
+      "timezone": "Europe/Berlin",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "description": "Runs the PostPilot publishing scheduler every five minutes: it settles interrupted runs, then executes every due publishing job across all workspaces within a bounded batch. It never contacts a social network in simulation mode, and it is the only automatic trigger of publishing.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "publishing_scheduler",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_scheduler": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/scheduler",
+            "method": "POST",
+            "body": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Run publishing scheduler",
+            "description": "Executes due jobs, bounded per tick"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Publishing Scheduler"
+}

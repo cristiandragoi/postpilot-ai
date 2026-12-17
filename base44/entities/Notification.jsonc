@@ -1,0 +1,94 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "publication_succeeded",
+        "publication_failed",
+        "reconnection_required",
+        "credential_expiring",
+        "delivery_uncertain",
+        "retry_exhausted",
+        "scheduler_unavailable"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "yellow",
+        "yellow",
+        "red",
+        "red"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "dedupe_key": {
+      "type": "string"
+    },
+    "read_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "email_state": {
+      "type": "string",
+      "enum": [
+        "not_queued",
+        "queued",
+        "sent",
+        "skipped"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "not_queued"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "type",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

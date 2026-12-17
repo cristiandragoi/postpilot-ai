@@ -1,0 +1,243 @@
+{
+  "name": "PublishingJob",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "content_id": {
+      "type": "string"
+    },
+    "connection_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "simulated_platform": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "simulation",
+        "live"
+      ],
+      "enumColors": [
+        "gray",
+        "blue"
+      ],
+      "default": "simulation"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "publishing",
+        "published",
+        "failed",
+        "retry_required",
+        "connection_expired",
+        "uncertain_delivery",
+        "expired",
+        "review_required",
+        "cancelled"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "green",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "yellow",
+        "yellow",
+        "gray"
+      ],
+      "default": "queued"
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "attempt_count": {
+      "type": "number",
+      "default": 0
+    },
+    "max_attempts": {
+      "type": "number",
+      "default": 3
+    },
+    "retry_policy": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "bounded_auto"
+      ],
+      "enumColors": [
+        "gray",
+        "blue"
+      ],
+      "default": "manual"
+    },
+    "next_retry_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "claim_token": {
+      "type": "string"
+    },
+    "lease_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "execution_owner": {
+      "type": "string"
+    },
+    "external_post_id": {
+      "type": "string"
+    },
+    "provider_response": {
+      "type": "string"
+    },
+    "error_class": {
+      "type": "string",
+      "enum": [
+        "none",
+        "auth",
+        "rate_limit",
+        "validation",
+        "network",
+        "provider_permanent",
+        "uncertain",
+        "unknown"
+      ],
+      "enumColors": [
+        "gray",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "red",
+        "yellow",
+        "gray"
+      ],
+      "default": "none"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_attempt_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "simulation_scenario": {
+      "type": "string"
+    },
+    "content_fingerprint": {
+      "type": "string",
+      "description": "Digest of the fields that would actually be posted, taken when the job was queued. A dispatch whose content no longer matches this is refused rather than sent."
+    },
+    "connection_account_id": {
+      "type": "string",
+      "description": "External account id the job was queued for. A dispatch to a different account is refused."
+    },
+    "freshness_state": {
+      "type": "string",
+      "enum": [
+        "unchecked",
+        "fresh",
+        "refreshed",
+        "content_changed",
+        "account_changed",
+        "expired"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "blue",
+        "yellow",
+        "yellow",
+        "yellow"
+      ],
+      "default": "unchecked"
+    },
+    "freshness_checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness_policy": {
+      "type": "string",
+      "enum": [
+        "max_delay",
+        "whenever"
+      ],
+      "enumColors": [
+        "blue",
+        "gray"
+      ],
+      "default": "max_delay",
+      "description": "How late this job may still be published. max_delay honours max_delay_hours (and any absolute deadline); whenever has no delay limit but still honours an absolute deadline."
+    },
+    "max_delay_hours": {
+      "type": "number",
+      "default": 24,
+      "description": "Hours after the scheduled time that the job may still be published. 0 means no delay limit."
+    },
+    "publish_deadline": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional absolute instant after which the job must not be published, regardless of the delay policy."
+    },
+    "approval_fingerprint": {
+      "type": "string",
+      "description": "Digest of the content version that was approved when this job was queued. A job without one cannot be dispatched as a real publication."
+    },
+    "approval_version": {
+      "type": "number",
+      "default": 0,
+      "description": "Content version counter at the moment of approval, kept for display only. The digest is what authorises a dispatch."
+    },
+    "destination_verified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the destination account was verified while queueing. A real job without it is held for review."
+    }
+  },
+  "required": [
+    "workspace_id",
+    "content_id",
+    "connection_id",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

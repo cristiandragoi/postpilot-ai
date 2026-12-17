@@ -1,0 +1,136 @@
+{
+  "name": "ResearchFinding",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "trend",
+        "opportunity",
+        "format",
+        "keyword",
+        "question",
+        "hook",
+        "theme"
+      ],
+      "enumColors": [
+        "purple",
+        "green",
+        "blue",
+        "gray",
+        "yellow",
+        "pink",
+        "blue"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string",
+      "enum": [
+        "web_source",
+        "interpretation",
+        "hypothesis"
+      ],
+      "enumColors": [
+        "blue",
+        "gray",
+        "yellow"
+      ],
+      "default": "hypothesis"
+    },
+    "source_title": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "source_domain": {
+      "type": "string"
+    },
+    "source_date": {
+      "type": "string"
+    },
+    "source_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "unchecked",
+        "valid",
+        "invalid"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "red"
+      ],
+      "default": "none"
+    },
+    "source_checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verification_method": {
+      "type": "string"
+    },
+    "verification_limits": {
+      "type": "string"
+    },
+    "duplicate_of": {
+      "type": "string"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "relevance": {
+      "type": "number",
+      "default": 3
+    },
+    "saved": {
+      "type": "boolean",
+      "default": false
+    },
+    "idea_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "project_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

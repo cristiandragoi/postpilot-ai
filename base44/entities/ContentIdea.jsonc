@@ -1,0 +1,134 @@
+{
+  "name": "ContentIdea",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "research_project_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "hook": {
+      "type": "string"
+    },
+    "angle": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "effort": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "medium"
+    },
+    "relevance": {
+      "type": "number",
+      "default": 3
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "saved",
+        "in_development",
+        "converted",
+        "archived"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "gray"
+      ],
+      "default": "new"
+    },
+    "favourite": {
+      "type": "boolean",
+      "default": false
+    },
+    "seasonal_note": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "ai",
+        "research",
+        "manual"
+      ],
+      "enumColors": [
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "ai"
+    },
+    "converted_content_id": {
+      "type": "string"
+    },
+    "source_run_id": {
+      "type": "string"
+    },
+    "source_step": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

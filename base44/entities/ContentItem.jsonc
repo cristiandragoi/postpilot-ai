@@ -1,0 +1,207 @@
+{
+  "name": "ContentItem",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "facebook",
+        "tiktok",
+        "youtube",
+        "linkedin",
+        "x",
+        "pinterest",
+        "threads"
+      ],
+      "enumColors": [
+        "pink",
+        "blue",
+        "gray",
+        "red",
+        "blue",
+        "gray",
+        "red",
+        "gray"
+      ]
+    },
+    "format": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "string"
+    },
+    "length": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "draft",
+        "generated",
+        "review_required",
+        "approved",
+        "scheduled",
+        "publishing",
+        "published",
+        "failed",
+        "cancelled",
+        "archived"
+      ],
+      "enumColors": [
+        "gray",
+        "gray",
+        "blue",
+        "yellow",
+        "green",
+        "purple",
+        "blue",
+        "green",
+        "red",
+        "gray",
+        "gray"
+      ],
+      "default": "draft"
+    },
+    "hook": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "media_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "call_to_action": {
+      "type": "string"
+    },
+    "visual_notes": {
+      "type": "string"
+    },
+    "video_scenes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "suggested_format": {
+      "type": "string"
+    },
+    "fact_check_note": {
+      "type": "string"
+    },
+    "requires_verification": {
+      "type": "boolean",
+      "default": false
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "ai",
+        "manual"
+      ],
+      "enumColors": [
+        "purple",
+        "gray"
+      ],
+      "default": "ai"
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "number",
+      "default": 1
+    },
+    "review_note": {
+      "type": "string"
+    },
+    "approved_fingerprint": {
+      "type": "string",
+      "description": "Digest of the exact content version a human approved. Editing anything that would be published changes the digest, so the approval stops applying."
+    },
+    "approved_version": {
+      "type": "number",
+      "default": 0,
+      "description": "Version counter at the moment of approval, kept for display only. The digest is what authorises publishing."
+    },
+    "approved_by_id": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_run_id": {
+      "type": "string"
+    },
+    "source_step": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "UsageRecord",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "ai_generation",
+        "ai_regenerate",
+        "ai_command",
+        "ai_research",
+        "ai_ideas"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "pink",
+        "green",
+        "yellow"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "success",
+        "failed"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "success"
+    },
+    "model": {
+      "type": "string"
+    },
+    "items": {
+      "type": "number",
+      "default": 1
+    },
+    "platform": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "action"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

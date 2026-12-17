@@ -1,0 +1,66 @@
+{
+  "name": "QuotaCounter",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "billing_period": {
+      "type": "string"
+    },
+    "plan_limit": {
+      "type": "number",
+      "default": 0
+    },
+    "reserved_count": {
+      "type": "number",
+      "default": 0
+    },
+    "consumed_count": {
+      "type": "number",
+      "default": 0
+    },
+    "version": {
+      "type": "number",
+      "default": 0
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_reconciled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "superseded": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "workspace_id",
+    "billing_period"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
